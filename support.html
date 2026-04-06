@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPod Apple Music Support</title>
+  <meta name="description" content="Support page for iPod Apple Music by Ting-Yu Chang.">
+  <style>
+    :root {
+      --bg: #f5f2ea;
+      --surface: rgba(255, 255, 255, 0.74);
+      --surface-strong: rgba(255, 255, 255, 0.9);
+      --text: #161616;
+      --muted: #5b5853;
+      --line: rgba(22, 22, 22, 0.12);
+      --accent: #af6432;
+      --accent-soft: rgba(175, 100, 50, 0.13);
+      --shadow: 0 24px 56px rgba(45, 33, 22, 0.08);
+      --content-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at top right, rgba(175, 100, 50, 0.15), transparent 28%),
+        radial-gradient(circle at 14% 12%, rgba(0, 0, 0, 0.05), transparent 24%),
+        linear-gradient(180deg, #f8f5ef 0%, #f2eee5 52%, #ece6db 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--content-width));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(245, 242, 234, 0.76);
+      border-bottom: 1px solid rgba(22, 22, 22, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-mark {
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-name {
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 1.1rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.48);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible,
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    main {
+      padding: 40px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 18px;
+      min-height: min(76svh, 740px);
+    }
+
+    .panel,
+    .section,
+    .faq-item,
+    .contact-strip {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .panel {
+      border-radius: 34px;
+      padding: clamp(28px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -18% -8%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(175, 100, 50, 0.18), transparent 72%);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      max-width: 9ch;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button-primary {
+      background: var(--text);
+      color: #fff;
+      box-shadow: 0 14px 28px rgba(22, 22, 22, 0.16);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .hero-meta {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .meta-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 241, 232, 0.92) 100%);
+      border-radius: 30px;
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+    }
+
+    .meta-card p,
+    .section p,
+    .faq-item p,
+    .contact-strip p,
+    .meta-card li,
+    .section li {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .meta-card ul,
+    .section ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .section,
+    .contact-strip {
+      border-radius: 28px;
+      padding: 28px;
+    }
+
+    .section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin-bottom: 14px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .faq-item {
+      border-radius: 28px;
+      padding: 24px;
+    }
+
+    .faq-item h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-strip {
+      margin-top: 18px;
+      background: var(--surface-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .contact-strip h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      padding: 0 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .section-grid,
+      .faq-grid,
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(calc(100% - 20px), var(--content-width));
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      main {
+        padding-top: 22px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .panel,
+      .section,
+      .faq-item,
+      .contact-strip,
+      .meta-card {
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">App Store Page</span>
+        <span class="brand-name">iPod Apple Music</span>
+      </div>
+      <nav class="nav" aria-label="Page navigation">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:kw0006667@hotmail.com">Email Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="support-title">
+      <article class="panel">
+        <div>
+          <p class="eyebrow">Support</p>
+          <h1 id="support-title">Modern streaming with an iPod feel.</h1>
+          <p class="hero-copy">
+            iPod Apple Music is built for people who want to explore modern music streaming through a familiar iPod Classical-inspired interaction model. This page provides the direct support contact and the key answers most users need first.
+          </p>
+          <div class="button-row">
+            <a class="button button-primary" href="mailto:kw0006667@hotmail.com">Email Support</a>
+            <a class="button button-secondary" href="privacy.html">Read Privacy Policy</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-meta" aria-label="Support details">
+        <section class="meta-card">
+          <span class="meta-badge">Support Contact</span>
+          <h2 style="font-size: 2rem; margin: 18px 0 10px;">Ting-Yu Chang</h2>
+          <p>Email: <a href="mailto:kw0006667@hotmail.com">kw0006667@hotmail.com</a></p>
+          <p style="margin-top: 12px;">Use this address for app support questions, playback issues, Apple Music access questions, or privacy-related requests.</p>
+        </section>
+
+        <section class="meta-card">
+          <span class="meta-badge">What This App Uses</span>
+          <ul>
+            <li>Apple MusicKit for Apple Music access after user authorization.</li>
+            <li>Podcast Index API and public RSS feeds for podcast information.</li>
+            <li>Google AdMob for advertising where applicable.</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <div class="section-grid">
+      <section class="section" aria-labelledby="help-title">
+        <h2 id="help-title">When to contact support</h2>
+        <p>
+          Contact support if the app cannot access your Apple Music library after authorization, podcast information fails to load as expected, or you need clarification about app behavior and privacy.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="scope-title">
+        <h2 id="scope-title">Support scope</h2>
+        <p>
+          Support is focused on the app experience itself. Account billing, Apple Music subscription status, and Apple platform account issues may still depend on Apple services and settings outside this app.
+        </p>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p>
+        These answers cover the issues most likely to affect setup, playback access, and content visibility.
+      </p>
+    </section>
+
+    <div class="faq-grid">
+      <article class="faq-item">
+        <h3>Why can't the app see my Apple Music library?</h3>
+        <p>
+          The app requires Apple Music permission through Apple MusicKit. If permission has not been granted, or if Apple Music access is restricted on your device, library content may not appear.
+        </p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Do I need an active Apple Music subscription?</h3>
+        <p>
+          Features that depend on Apple Music content may require an active Apple Music subscription and a library that is available through your Apple account.
+        </p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Where does podcast information come from?</h3>
+        <p>
+          Podcast data is retrieved from Podcast Index API and public RSS feeds. Because these are external public sources, availability and metadata can change without notice.
+        </p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Why might I see ads in the app?</h3>
+        <p>
+          The app may use Google AdMob to support development and operation. Ad delivery and related processing are handled under Google's systems and policies.
+        </p>
+      </article>
+
+      <article class="faq-item">
+        <h3>How do I get help with a specific problem?</h3>
+        <p>
+          Send an email to <a href="mailto:kw0006667@hotmail.com">kw0006667@hotmail.com</a> with your device model, iOS version, a short description of the problem, and any steps to reproduce it.
+        </p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Where can I read the privacy policy?</h3>
+        <p>
+          The privacy policy is available on the dedicated page linked below and is intended for App Store Privacy URL use.
+        </p>
+      </article>
+    </div>
+
+    <section class="contact-strip" aria-labelledby="next-step-title">
+      <div>
+        <h2 id="next-step-title">Still need help?</h2>
+        <p>
+          For direct support, contact <a href="mailto:kw0006667@hotmail.com">kw0006667@hotmail.com</a>. For privacy details, review the dedicated policy page.
+        </p>
+      </div>
+      <div class="button-row" style="margin-top: 0;">
+        <a class="button button-primary" href="mailto:kw0006667@hotmail.com">Send Email</a>
+        <a class="button button-secondary" href="privacy.html">Open Privacy Policy</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p>
+      This page is provided for App Store Support URL use for iPod Apple Music.
+    </p>
+  </footer>
+</body>
+</html>
