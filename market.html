@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPod Apple Music</title>
+  <meta name="description" content="iPod Apple Music brings an iPod Classical-inspired control experience to Apple Music and podcasts.">
+  <style>
+    :root {
+      --bg: #d8d4ce;
+      --paper: rgba(255, 255, 255, 0.72);
+      --paper-strong: rgba(255, 255, 255, 0.9);
+      --text: #181818;
+      --muted: #5b5956;
+      --line: rgba(24, 24, 24, 0.12);
+      --accent: #8f5b38;
+      --accent-soft: rgba(143, 91, 56, 0.14);
+      --shadow: 0 24px 70px rgba(35, 28, 22, 0.12);
+      --content-width: 1200px;
+      --radius-lg: 34px;
+      --radius-md: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.42), transparent 28%),
+        radial-gradient(circle at 88% 10%, rgba(143, 91, 56, 0.18), transparent 26%),
+        linear-gradient(180deg, #dbd7d2 0%, #cfcbc5 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--content-width));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: rgba(216, 212, 206, 0.76);
+      border-bottom: 1px solid rgba(24, 24, 24, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-mark {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-name {
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 1.14rem;
+      letter-spacing: 0.01em;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav a,
+    .button {
+      text-decoration: none;
+      border-radius: 999px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .nav a {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible,
+    .button:hover,
+    .button:focus-visible,
+    .shot:hover,
+    .shot:focus-within {
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    main {
+      padding: 36px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 24px;
+      align-items: stretch;
+      min-height: min(92svh, 860px);
+    }
+
+    .hero-copy,
+    .hero-stage,
+    .feature-strip,
+    .section,
+    .cta {
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      overflow: hidden;
+      border-radius: 40px;
+      padding: clamp(28px, 5vw, 58px);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.78), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 242, 237, 0.78) 100%);
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      right: -14%;
+      bottom: -22%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(143, 91, 56, 0.14), transparent 72%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    figcaption strong {
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-weight: 600;
+      line-height: 1.03;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.9rem);
+      letter-spacing: -0.045em;
+      max-width: 8ch;
+    }
+
+    .hero-subhead {
+      margin: 22px 0 0;
+      max-width: 37rem;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .button-primary {
+      color: #fff;
+      background: var(--text);
+      box-shadow: 0 14px 28px rgba(24, 24, 24, 0.16);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .hero-points {
+      display: grid;
+      gap: 14px;
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(24, 24, 24, 0.1);
+    }
+
+    .hero-points div {
+      display: grid;
+      gap: 4px;
+    }
+
+    .hero-points strong {
+      font-size: 0.98rem;
+    }
+
+    .hero-points span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-stage {
+      border-radius: 40px;
+      padding: clamp(18px, 3vw, 28px);
+      background:
+        linear-gradient(180deg, rgba(250, 248, 244, 0.88) 0%, rgba(234, 230, 223, 0.72) 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+      align-content: center;
+    }
+
+    .shot {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 20px 44px rgba(28, 22, 17, 0.12);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shot.large {
+      grid-row: span 2;
+      min-height: 720px;
+    }
+
+    .shot.medium {
+      min-height: 350px;
+    }
+
+    .shot.small {
+      min-height: 250px;
+    }
+
+    .shot:hover,
+    .shot:focus-within {
+      box-shadow: 0 28px 58px rgba(28, 22, 17, 0.16);
+    }
+
+    .shot-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.62));
+    }
+
+    .shot-caption strong {
+      display: block;
+      font-size: 1.08rem;
+      margin-bottom: 2px;
+    }
+
+    .shot-caption span {
+      display: block;
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+
+    .feature-strip {
+      margin-top: 18px;
+      border-radius: 30px;
+      padding: 24px;
+      background: var(--paper);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding-right: 18px;
+      border-right: 1px solid rgba(24, 24, 24, 0.08);
+    }
+
+    .feature-card:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .feature-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .feature-card p,
+    .section p,
+    .section li,
+    .cta p,
+    figcaption span {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .section {
+      margin-top: 18px;
+      border-radius: 32px;
+      padding: 30px;
+      background: var(--paper);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .section h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: -0.03em;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      box-shadow: 0 20px 50px rgba(36, 28, 21, 0.1);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 1284 / 2778;
+      object-fit: cover;
+      background: #d9d4ce;
+    }
+
+    .gallery-card figcaption {
+      padding: 16px 18px 18px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .gallery-card.wide {
+      grid-column: span 4;
+    }
+
+    .gallery-card.tall {
+      grid-column: span 3;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .detail-block {
+      border-radius: 28px;
+      padding: 26px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .detail-block h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .detail-block ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .cta {
+      margin-top: 18px;
+      border-radius: 32px;
+      padding: 30px;
+      background: var(--paper-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      padding: 0 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .section-header,
+      .detail-grid,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        border-right: none;
+        padding-right: 0;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(24, 24, 24, 0.08);
+      }
+
+      .feature-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .gallery-card.wide,
+      .gallery-card.tall {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(calc(100% - 20px), var(--content-width));
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      main {
+        padding-top: 22px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-copy,
+      .hero-stage,
+      .section,
+      .feature-strip,
+      .cta {
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      .hero-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .shot.large,
+      .shot.medium,
+      .shot.small {
+        min-height: 300px;
+        grid-row: auto;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card.wide,
+      .gallery-card.tall {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">Marketing Page</span>
+        <span class="brand-name">iPod Apple Music</span>
+      </div>
+      <nav class="nav" aria-label="Site navigation">
+        <a href="market.html">Marketing</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:kw0006667@hotmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <article class="hero-copy">
+        <div>
+          <p class="eyebrow">Apple Music, Reframed</p>
+          <h1 id="hero-title">A scroll-wheel era interface for modern listening.</h1>
+          <p class="hero-subhead">
+            iPod Apple Music turns Apple Music and podcasts into a tactile, nostalgic experience inspired by the rhythm of iPod Classical navigation, while still living inside today's streaming world.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#screenshots">View Screenshots</a>
+            <a class="button button-secondary" href="support.html">Support</a>
+            <a class="button button-secondary" href="privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+
+        <div class="hero-points" aria-label="Product highlights">
+          <div>
+            <strong>Built around familiar movement</strong>
+            <span>Browse now playing, radio, search, playlists, and podcasts through a layout that feels immediate and physical.</span>
+          </div>
+          <div>
+            <strong>Powered by Apple MusicKit</strong>
+            <span>Connect your Apple Music experience through Apple's permission-based APIs instead of a separate developer account system.</span>
+          </div>
+          <div>
+            <strong>Podcast discovery included</strong>
+            <span>Podcast browsing is supported through Podcast Index and public RSS sources, giving the app a wider listening surface.</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-stage" aria-label="Featured screenshots">
+        <figure class="shot large">
+          <img src="assets/screenshots/now-playing.png" alt="Now Playing screen of iPod Apple Music showing album art and transport controls." loading="eager">
+          <figcaption class="shot-caption">
+            <strong>Now Playing</strong>
+            <span>Album artwork, transport controls, and a focused playback view.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot medium">
+          <img src="assets/screenshots/menu-music.png" alt="Main menu of iPod Apple Music showing navigation items such as Now Playing, For You, Radio, Podcasts, Music, Search, and Settings." loading="eager">
+          <figcaption class="shot-caption">
+            <strong>Main Menu</strong>
+            <span>Core navigation, kept simple and direct.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot small">
+          <img src="assets/screenshots/search.png" alt="Search screen of iPod Apple Music listing Apple Music song results for Taylor Swift." loading="lazy">
+          <figcaption class="shot-caption">
+            <strong>Fast Search</strong>
+            <span>Find songs and artists without leaving the visual language of the app.</span>
+          </figcaption>
+        </figure>
+      </aside>
+    </section>
+
+    <section class="feature-strip" aria-label="Core feature summary">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <strong>Nostalgic control logic</strong>
+          <p>The app focuses on menu rhythm, list movement, and playback surfaces that echo classic portable music players instead of typical streaming app layouts.</p>
+        </div>
+        <div class="feature-card">
+          <strong>Apple Music + podcasts</strong>
+          <p>Move from playlists and radio into podcasts and playback actions without switching to a completely different interface style.</p>
+        </div>
+        <div class="feature-card">
+          <strong>Made for presentation</strong>
+          <p>This site is designed to work as a clean GitHub Pages landing page for App Store listing, support, and privacy navigation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Screenshot Gallery</p>
+          <h2 id="shots-title">Every major surface, shown clearly.</h2>
+        </div>
+        <p>
+          The gallery covers the app's main listening flows: top-level navigation, Apple Music browsing, radio, search, podcast viewing, now playing, and playback actions.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <figure class="gallery-card wide">
+          <img src="assets/screenshots/menu-music.png" alt="Main menu screen for music mode in iPod Apple Music." loading="lazy">
+          <figcaption>
+            <strong>Music-first home</strong>
+            <span>The core menu keeps the product structure readable in a single glance.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card wide">
+          <img src="assets/screenshots/menu-podcast.png" alt="Main menu screen for podcast mode in iPod Apple Music." loading="lazy">
+          <figcaption>
+            <strong>Podcast-aware navigation</strong>
+            <span>The same structure adapts cleanly when podcast playback is active.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card tall">
+          <img src="assets/screenshots/for-you.png" alt="For You screen listing playlists and recently played items." loading="lazy">
+          <figcaption>
+            <strong>For You</strong>
+            <span>Recommended playlists and recently played albums stay within the same visual system.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card tall">
+          <img src="assets/screenshots/radio.png" alt="Radio station browser in iPod Apple Music." loading="lazy">
+          <figcaption>
+            <strong>Radio</strong>
+            <span>Apple Music radio and artist stations are presented as scrollable, lightweight lists.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card tall">
+          <img src="assets/screenshots/search.png" alt="Search results screen for songs by Taylor Swift." loading="lazy">
+          <figcaption>
+            <strong>Search</strong>
+            <span>Song lookup remains list-driven and fast, without changing the overall visual language.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card tall">
+          <img src="assets/screenshots/podcast-list.png" alt="Podcast episode list in iPod Apple Music." loading="lazy">
+          <figcaption>
+            <strong>Podcast Episodes</strong>
+            <span>Episode browsing feels native to the same product, rather than bolted on as a second app.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card wide">
+          <img src="assets/screenshots/now-playing.png" alt="Now Playing screen with album artwork and playback progress." loading="lazy">
+          <figcaption>
+            <strong>Playback Focus</strong>
+            <span>Album art, progress, and transport controls are given room to breathe.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card wide">
+          <img src="assets/screenshots/playback-menu.png" alt="Playback options menu showing favorite, shuffle, repeat, queue, add to playlist, and AirPlay speaker." loading="lazy">
+          <figcaption>
+            <strong>Playback Actions</strong>
+            <span>Favorite, shuffle, repeat, queue, playlist, artist, album, and AirPlay actions are all one layer away.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="inside-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Inside The App</p>
+          <h2 id="inside-title">Designed around intent, not feature overload.</h2>
+        </div>
+        <p>
+          iPod Apple Music is not trying to reproduce every modern streaming pattern. The point is to restore a more deliberate way of moving through music.
+        </p>
+      </div>
+
+      <div class="detail-grid">
+        <section class="detail-block">
+          <h3>What the app emphasizes</h3>
+          <ul>
+            <li>A clean top-level menu that avoids clutter.</li>
+            <li>Strong now playing and queue-related actions.</li>
+            <li>A consistent visual structure across songs, playlists, radio, and podcasts.</li>
+          </ul>
+        </section>
+
+        <section class="detail-block">
+          <h3>What this site is for</h3>
+          <ul>
+            <li>Introducing the app through a simple marketing page.</li>
+            <li>Providing direct access to support and privacy pages for App Store submission.</li>
+            <li>Giving visitors a quick visual overview before they open the app.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div>
+        <p class="eyebrow">App Store Ready</p>
+        <h2 id="cta-title">Use this site as the public front door.</h2>
+        <p>
+          The root page now works as the marketing landing page, with dedicated support and privacy pages linked directly for App Store use.
+        </p>
+      </div>
+      <div class="hero-actions" style="margin-top: 0;">
+        <a class="button button-primary" href="support.html">Open Support</a>
+        <a class="button button-secondary" href="privacy.html">Open Privacy</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p>iPod Apple Music marketing page for GitHub Pages deployment.</p>
+  </footer>
+</body>
+</html>
